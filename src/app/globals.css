@@ -1,0 +1,296 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+:root {
+  --bioxxi-primary: #003366;
+  --bioxxi-light: #e6f2ff;
+  --bioxxi-danger: #CC0000;
+  --bioxxi-warning: #FFFF00;
+  --bioxxi-success: #009944;
+}
+
+@layer components {
+  .text-bioxxi-primary {
+    @apply text-[#003366];
+  }
+
+  .bg-bioxxi-primary {
+    @apply bg-[#003366];
+  }
+
+  .bg-bioxxi-light {
+    @apply bg-[#e6f2ff];
+  }
+
+  .text-bioxxi-danger {
+    @apply text-[#CC0000];
+  }
+
+  .border-bioxxi-danger {
+    @apply border-[#CC0000];
+  }
+
+  .bg-bioxxi-warning {
+    @apply bg-[#FFFF00];
+  }
+
+  .border-bioxxi-warning {
+    @apply border-[#FFFF00];
+  }
+
+  .text-bioxxi-success {
+    @apply text-[#009944];
+  }
+
+  .bg-bioxxi-success {
+    @apply bg-[#009944];
+  }
+
+  .border-bioxxi-success {
+    @apply border-[#009944];
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+/* PDF / Print Styles */
+@media print {
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: white;
+  }
+
+  /* Hide non-presentation elements */
+  header,
+  footer,
+  .flex.justify-between.items-center.mb-8,
+  .bg-white.rounded-lg.shadow.p-4,
+  button {
+    display: none !important;
+  }
+
+  /* Slide Display */
+  .bg-white.rounded-lg.shadow-2xl.p-12 {
+    page-break-after: always;
+    page-break-inside: avoid;
+    margin: 0;
+    padding: 1.5cm;
+    width: 100%;
+    box-sizing: border-box;
+    background: white;
+    border: none;
+    box-shadow: none;
+  }
+
+  /* Page Setup */
+  @page {
+    size: A4;
+    margin: 1.5cm;
+    margin-bottom: 2cm;
+  }
+
+  /* Text adjustments for print */
+  body {
+    font-size: 12pt;
+    line-height: 1.4;
+    color: #000;
+  }
+
+  h1 {
+    font-size: 24pt;
+    font-weight: bold;
+    margin: 0.5cm 0 0.3cm 0;
+    color: #003366;
+  }
+
+  h2 {
+    font-size: 18pt;
+    font-weight: bold;
+    margin: 0.4cm 0 0.2cm 0;
+    color: #003366;
+  }
+
+  h3 {
+    font-size: 14pt;
+    font-weight: bold;
+    margin: 0.3cm 0 0.15cm 0;
+    color: #003366;
+  }
+
+  p {
+    margin: 0.2cm 0;
+  }
+
+  /* Charts - Scale for print */
+  svg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Card styles for print */
+  .bg-red-50,
+  .bg-yellow-50,
+  .bg-green-50,
+  .bg-blue-50,
+  .bg-purple-100,
+  .bg-orange-50 {
+    border: 1px solid #ccc;
+    page-break-inside: avoid;
+  }
+
+  /* Grid layouts */
+  .grid {
+    width: 100%;
+  }
+
+  /* Links color for print */
+  a {
+    color: #0066cc;
+    text-decoration: underline;
+  }
+
+  /* Table styles */
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 0.3cm 0;
+  }
+
+  table th,
+  table td {
+    border: 1px solid #999;
+    padding: 0.2cm;
+    text-align: left;
+  }
+
+  table th {
+    background-color: #e6f2ff;
+    font-weight: bold;
+    color: #003366;
+  }
+
+  /* Lists */
+  ul, ol {
+    margin: 0.2cm 0;
+    padding-left: 1cm;
+  }
+
+  li {
+    margin: 0.1cm 0;
+  }
+
+  /* Color preservation for print */
+  .text-red-700,
+  .text-red-800,
+  .text-red-900 {
+    color: #cc0000 !important;
+  }
+
+  .text-yellow-700,
+  .text-yellow-800,
+  .text-yellow-900 {
+    color: #997700 !important;
+  }
+
+  .text-green-700,
+  .text-green-800,
+  .text-green-900 {
+    color: #009944 !important;
+  }
+
+  .text-blue-700,
+  .text-blue-800,
+  .text-blue-900 {
+    color: #003366 !important;
+  }
+
+  /* Avoid widows and orphans */
+  p, h1, h2, h3, div {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* Presenter notes hide in print */
+  .bg-yellow-50.border-l-4 {
+    display: none !important;
+  }
+
+  /* Recharts sizing */
+  .recharts-wrapper {
+    width: 100% !important;
+  }
+
+  /* High quality rendering */
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .max-w-6xl {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  header {
+    padding: 0.5rem;
+  }
+
+  header h1 {
+    font-size: 1.5rem;
+  }
+
+  .bg-white.rounded-lg.shadow-2xl.p-12 {
+    padding: 1rem;
+  }
+
+  button {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* Dark mode for presenter view */
+@media (prefers-color-scheme: dark) {
+  .bg-gray-900 {
+    background-color: #111827;
+  }
+
+  .bg-black {
+    background-color: #000000;
+  }
+
+  .text-white {
+    color: #ffffff;
+  }
+
+  .text-gray-400 {
+    color: #9ca3af;
+  }
+
+  .border-gray-700 {
+    border-color: #374151;
+  }
+}
