@@ -1,4 +1,4 @@
-# BIOXXI VB6 - Apresentação Executiva Interativa
+# VB6 - Apresentação Executiva Interativa
 
 ## Visão Geral
 
