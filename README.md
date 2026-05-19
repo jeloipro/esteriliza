@@ -2,7 +2,7 @@
 
 ## Visão Geral
 
-Aplicação Next.js/React para apresentação executiva do projeto de remediação e modernização do BIOXXI VB6. Apresentação interativa com:
+Aplicação Next.js/React para apresentação executiva do projeto de remediação e modernização do VB6. Apresentação interativa com:
 
 - 12 slides com gráficos Recharts (Scenario Analysis, ROI Timeline, Gantt Chart, Risk Matrix)
 - Modo apresentador com notas, timer e preview do próximo slide
